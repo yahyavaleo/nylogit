@@ -45,7 +45,10 @@ browser tab), `app/apple-icon.png` and `public/logo.svg` (the header).
 
 ## Deployment
 
-The site is static: `npm run build` writes it to `out/`, which Cloudflare Pages serves at nylogit.com.
+The site is static: `npm run build` writes it to `out/`. Every push to `main` runs the checks, builds the site and
+publishes it to Cloudflare Pages (the `nylogit` project), which serves it at nylogit.com. Other branches and pull
+requests run the checks only. The workflows use the repository's `CLOUDFLARE_API_TOKEN` secret (permission: Cloudflare
+Pages, Edit) and `CLOUDFLARE_ACCOUNT_ID` variable.
 
 ## Project structure
 
