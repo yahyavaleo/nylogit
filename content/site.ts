@@ -66,7 +66,7 @@ export const contact = {
   offices: [
     { place: "Dubai", country: "ae", lines: ["Office 101", "Deira, Dubai"], whatsapp: "+971 55 203 8250" },
     { place: "London", country: "gb", lines: ["38 Ernest Avenue", "London, SE27 0DJ"], whatsapp: "+44 7497 132928" },
-    { place: "Lahore", country: "pk", lines: ["14 Street, Model Town", "Lahore, Pakistan"], whatsapp: "+92 333 4363056" },
+    { place: "Lahore", country: "pk", lines: ["14 Street, Orchard-1, Paragon City", "Lahore, Pakistan"], whatsapp: "+92 315 7281353" },
   ] as { place: string; country: "ae" | "gb" | "pk"; lines: string[]; whatsapp: string }[],
 };
 
