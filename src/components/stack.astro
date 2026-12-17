@@ -1,0 +1,122 @@
+---
+import Heading from "./ui/heading.astro";
+import { stack } from "../content/enterprise";
+
+const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>("../assets/stack/*.svg", { eager: true });
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+---
+
+<section class="stack" id="stack" aria-label="Tech stack">
+  <div class="frame cells">
+    <div class="intro">
+      <Heading text={stack.title} />
+    </div>
+    <div class="box">
+      <p class="line">{stack.line}</p>
+      <div class="well">
+        <ul class="tools">
+          {
+            stack.tools.map((name) => {
+              const Icon = icons[`../assets/stack/${slug(name)}.svg`]?.default;
+              return (
+                <li class="tool" title={name}>
+                  {Icon && <Icon class="icon" role="img" aria-label={name} />}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack {
+    padding: 0 var(--margin);
+  }
+
+  .frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 96px;
+    border-inline: 0.5px dashed var(--line);
+    border-bottom: 0.5px dashed var(--line);
+  }
+
+  .intro {
+    width: 100%;
+    padding: 128px 24px 48px;
+  }
+
+  .box {
+    width: 960px;
+    max-width: calc(100% - 48px);
+  }
+
+  .line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 8px 16px;
+    border: 0.5px dashed var(--line);
+    border-bottom: 0;
+    background: var(--bg);
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .well {
+    display: flex;
+    justify-content: center;
+    padding-top: 36px;
+    border-inline: 0.5px dashed var(--line);
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-top: 0.5px dashed var(--line);
+    border-left: 0.5px dashed var(--line);
+    background: var(--bg);
+  }
+
+  .tool {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-right: 0.5px dashed var(--line);
+    border-bottom: 0.5px dashed var(--line);
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (width < 768px) {
+    .stack {
+      padding: 0;
+    }
+
+    .frame {
+      border-inline: 0;
+      padding-bottom: 64px;
+    }
+
+    .intro {
+      padding: 96px 22px 32px;
+    }
+
+    .line {
+      font-size: 18px;
+    }
+  }
+</style>

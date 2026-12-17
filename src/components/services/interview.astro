@@ -1,0 +1,139 @@
+---
+import { messages, rest, view } from "../../scripts/show/interview";
+
+const start = view(rest);
+const style = Object.entries(start.vars)
+  .map(([key, value]) => `--${key}: ${value}`)
+  .join("; ");
+---
+
+<div class="stage" data-fit data-show="interview" style={style}>
+<div class="board" aria-hidden="true" style="font-family: var(--font-sans); color: #f2f2f2">
+
+<div style="position: absolute; left: 80px; top: 96px; width: 980px; height: 520px; box-sizing: border-box; display: flex; background: #111111; border: 1px solid #353535; border-radius: 12px 12px 0 0; overflow: hidden">
+<div style="width: 41px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; box-sizing: border-box; border-right: 1px solid #353535; background: #0e0e0e">
+<div style="width: 100%; height: 41px; flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #353535; margin-bottom: 6px"><svg width="21" height="21" viewBox="0 0 100 100"><rect width="100" height="100" rx="3" fill="var(--brand)"/><path d="M50 48V11M50 48L23.8 21.8M50 48L76.2 21.8M50 48H13M50 48H87" stroke="#080808" stroke-width="10.5"/><path d="M25 75L50 49.5L75 75M50 52V89" fill="none" stroke="var(--brand)" stroke-width="19" stroke-miterlimit="10"/><path d="M25 75L50 49.5L75 75M50 52V89" fill="none" stroke="#fff" stroke-width="10.5" stroke-miterlimit="10"/></svg></div>
+<span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/></svg></span>
+<span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></span>
+<span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg></span>
+<span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: #1f1f1f; border-radius: 4px; color: #f2f2f2"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
+<span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 20v-6M12 20V5M18 20v-9"/></svg></span>
+</div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="height: 41px; flex: none; box-sizing: border-box; position: relative; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-bottom: 1px solid #353535; font-size: 13px; color: #797979"><span>Interviews <span style="color: #5c5c5c; margin: 0 4px">/</span><span style="color: #f2f2f2">Senior Backend Developer</span></span><span style="position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 12px; color: #f2f2f2"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--live-dot)"></span><span data-text="clock">{start.texts.clock}</span></span></div>
+<div style="position: relative; flex: 1; background: #0c0c0c">
+<div style="position: absolute; left: 24px; top: 20px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #797979"><span data-text="question">{start.texts.question}</span></div>
+<div style="position: absolute; left: 0; right: 0; top: 32px; height: 438px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<div style="position: relative; width: 200px; height: 200px; flex: none">
+<div style="position: absolute; inset: 33px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg, transparent 200deg, var(--brand) 320deg, #ffb3ab 350deg, transparent 360deg); animation: spin 2.4s linear infinite; animation-play-state: var(--spin); opacity: var(--arc-opacity); transition: opacity 0.4s"></div>
+<div style="position: absolute; inset: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #232323 0%, #121212 70%, #0b0b0b 100%); border: 1px solid #353535; box-sizing: border-box; box-shadow: 0 0 60px var(--glow), inset 0 1px 0 rgba(255,255,255,0.06); transform: scale(var(--orb-scale)); transition: transform 0.2s linear, box-shadow 0.4s; display: flex; align-items: center; justify-content: center">
+<svg width="52" height="52" viewBox="0 0 100 100"><path d="M13 9L37 35M87 9L63 35M13 91L37 65M87 91L63 65" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/><rect x="17" y="35" width="66" height="30" rx="7" fill="var(--brand)" style="transform-box: fill-box; transform-origin: center; transform: scaleY(var(--barScale)); transition: transform 0.12s linear"/></svg>
+</div>
+</div>
+<div style="margin-top: 16px; width: 440px; height: 52px; display: flex; align-items: center; justify-content: center; text-align: center">
+<div class="if" data-if="listening" hidden={!start.flags.listening}><span style="display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 20px; color: #b9b9b9">Listening<span style="display: flex; gap: 4px; padding-top: 3px"><span style="width: 5px; height: 5px; border-radius: 50%; background: #b9b9b9; opacity: var(--d0)"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: #b9b9b9; opacity: var(--d1)"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: #b9b9b9; opacity: var(--d2)"></span></span></span></div>
+<div class="if" data-if="caption" hidden={!start.flags.caption}><span style="font-size: 14px; line-height: 20px; color: #f2f2f2; text-wrap: balance"><span data-text="caption">{start.texts.caption}</span></span></div>
+</div>
+<div style="height: 46px; margin-top: 12px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 6px; background: #161616; border: 1px solid #353535; border-radius: 999px">
+<span style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: #1f1f1f; border-radius: 50%; color: #f2f2f2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+<span style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: #1f1f1f; border-radius: 50%; color: #f2f2f2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
+<span style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: #1f1f1f; border-radius: 50%; color: #f2f2f2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 13V7M9 10l3-3 3 3M8 20h8"/></svg></span>
+<span style="width: 1px; height: 20px; background: #353535"></span>
+<span style="width: 56px; height: 34px; display: flex; align-items: center; justify-content: center; background: var(--brand); border-radius: 999px; color: #ffffff"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.2 0-6.2.9-8.6 2.5-.6.4-.8 1.1-.6 1.8l.7 2c.2.6.9 1 1.5.9l3-.6c.6-.1 1-.6 1-1.2v-1.6c1-.3 2-.4 3-.4s2 .1 3 .4v1.6c0 .6.4 1.1 1 1.2l3 .6c.6.1 1.3-.3 1.5-.9l.7-2c.2-.7 0-1.4-.6-1.8C18.2 9.9 15.2 9 12 9z"/></svg></span>
+</div>
+</div>
+<div style="position: absolute; left: 24px; top: 330px; width: 150px; height: 96px; box-sizing: border-box; background: #161616; border: 1px solid var(--tile-border); border-radius: 6px; transition: border-color 0.3s; overflow: hidden">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="#353535" style="position: absolute; left: 55px; top: 18px"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.9-7 8-7s7.4 2.6 8 7z"/></svg>
+<span style="position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: #f2f2f2">Sam Carter</span>
+<span style="position: absolute; right: 10px; bottom: 10px; display: flex; align-items: flex-end; gap: 2px; height: 12px">
+<span style="width: 3px; height: calc(var(--b0) * 1px); background: var(--tile-bar); border-radius: 1px; transition: height 0.15s"></span>
+<span style="width: 3px; height: calc(var(--b1) * 1px); background: var(--tile-bar); border-radius: 1px; transition: height 0.15s"></span>
+<span style="width: 3px; height: calc(var(--b2) * 1px); background: var(--tile-bar); border-radius: 1px; transition: height 0.15s"></span>
+</span>
+</div>
+</div>
+</div>
+</div>
+
+<div style="position: absolute; left: 860px; top: 40px; width: 520px; height: 496px; box-sizing: border-box; display: flex; flex-direction: column; background: #111111; border: 1px solid #353535; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55)">
+<div style="height: 41px; flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #353535">
+<span style="font-size: 13px; font-weight: 500; color: #f2f2f2">Transcript</span>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #797979"><span data-text="count">{start.texts.count}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b9b9b9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></span>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 0 16px 16px">
+{messages.map((m, i) => (
+<div class="msg" data-msg hidden={i >= start.visible} style="display: flex; gap: 10px">
+{m.ai && (<><span style="width: 26px; height: 26px; flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #161616; border: 1px solid #353535"><svg width="14" height="14" viewBox="0 0 100 100"><path d="M13 9L37 35M87 9L63 35M13 91L37 65M87 91L63 65" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/><rect x="17" y="35" width="66" height="30" rx="7" fill="var(--brand)" style="transform-box: fill-box; transform-origin: center; transform: scaleY(1); transition: transform 0.12s linear"/></svg></span></>)}
+{!m.ai && (<><span style="width: 26px; height: 26px; flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #262626; border: 1px solid #353535; font-size: 10px; font-weight: 500; color: #f2f2f2">SC</span></>)}
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600">{m.name}</span>{m.ai && (<><span style="font-family: var(--font-mono); font-size: 9px; padding: 0 4px; background: #1f1f1f; border: 1px solid #353535; border-radius: 3px; color: #b9b9b9">AI</span></>)}<span style="font-size: 10px; color: #797979">{m.time}</span></div>
+<span style="font-size: 12px; line-height: 17px; color: #ededed">{m.text}</span>
+{m.chip && (<><div style="display: flex; gap: 6px; margin-top: 4px"><span style="height: 20px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #353535; border-radius: 4px; font-size: 11px; color: #f2f2f2">{m.chip}<span style="font-family: var(--font-mono); color: #b9b9b9">{m.score}</span></span><span style="height: 20px; box-sizing: border-box; display: flex; align-items: center; padding: 0 8px; border: 1px solid #353535; border-radius: 4px; font-size: 11px; color: #b9b9b9">View notes</span></div></>)}
+</div>
+</div>
+))}
+<div class="if" data-if="typing" hidden={!start.flags.typing}>
+<div style="display: flex; align-items: center; gap: 12px; flex: none; height: 24px">
+<span style="display: flex; gap: 4px; padding-left: 36px">
+<span style="width: 5px; height: 5px; border-radius: 50%; background: #b9b9b9; opacity: var(--d0)"></span>
+<span style="width: 5px; height: 5px; border-radius: 50%; background: #b9b9b9; opacity: var(--d1)"></span>
+<span style="width: 5px; height: 5px; border-radius: 50%; background: #b9b9b9; opacity: var(--d2)"></span>
+</span>
+<span style="font-size: 11px; color: #797979"><span data-text="typing">{start.texts.typing}</span></span>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<style>
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .if {
+    display: contents;
+  }
+
+  .if[hidden],
+  .msg[hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage :global(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { rest, next, view } from "../../scripts/show/interview";
+  import { paint, ticker } from "../../scripts/ticker";
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-show="interview"]')) {
+    const texts = [...root.querySelectorAll<HTMLElement>("[data-text]")];
+    const flags = [...root.querySelectorAll<HTMLElement>("[data-if]")];
+    const msgs = [...root.querySelectorAll<HTMLElement>("[data-msg]")];
+    ticker(
+      root,
+      100,
+      next,
+      (tick) => {
+        const state = view(tick);
+        paint(root, state.vars);
+        for (const el of texts) el.textContent = state.texts[el.dataset.text as keyof typeof state.texts];
+        for (const el of flags) el.hidden = !state.flags[el.dataset.if as keyof typeof state.flags];
+        msgs.forEach((el, i) => (el.hidden = i >= state.visible));
+      },
+      rest,
+    );
+  }
+</script>

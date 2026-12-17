@@ -1,0 +1,81 @@
+---
+import { Font } from "astro:assets";
+import "../styles/global.css";
+import { site, organization, website } from "../content/site";
+
+interface Props {
+  title: string;
+  description: string;
+  type?: string;
+  crumb?: string;
+  graph?: Record<string, unknown>[];
+}
+
+const { title, description, type = "WebPage", crumb, graph = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, ""), Astro.site).toString();
+const image = new URL(site.image, Astro.site).toString();
+const page = {
+  "@type": type,
+  "@id": `${canonical}#webpage`,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: "en",
+  isPartOf: { "@id": website["@id"] },
+  about: { "@id": organization["@id"] },
+  primaryImageOfPage: image,
+  ...(crumb && { breadcrumb: { "@id": `${canonical}#breadcrumb` } }),
+};
+const trail = crumb && {
+  "@type": "BreadcrumbList",
+  "@id": `${canonical}#breadcrumb`,
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: crumb, item: canonical },
+  ],
+};
+const schema = { "@context": "https://schema.org", "@graph": [organization, website, page, ...(trail ? [trail] : []), ...graph] };
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/theme.js"></script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NY Logit: automation and growth for brands going to global markets" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <slot name="head" />
+    <Font cssVariable="--font-sans" preload={[{ subset: "latin", weight: 400 }, { subset: "latin", weight: 500 }]} />
+    <Font cssVariable="--font-mono" preload={[{ subset: "latin", weight: 400 }]} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      import "../scripts/grid";
+      import "../scripts/fit";
+    </script>
+  </body>
+</html>

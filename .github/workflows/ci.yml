@@ -1,4 +1,4 @@
-# Lint, type checks and the static build. Runs on pull requests and on pushes to other branches; deploy.yml runs it
+# Type checks and the static build. Runs on pull requests and on pushes to other branches; deploy.yml runs it
 # first on main.
 
 name: CI
@@ -27,8 +27,5 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      # Route types are generated, not committed.
-      - run: npx next typegen
-      - run: npx tsc --noEmit
+      - run: npm run check
       - run: npm run build

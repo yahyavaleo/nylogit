@@ -1,0 +1,151 @@
+---
+import { links } from "../../content/links";
+
+interface Props {
+  lead: string;
+  highlight: string;
+  line: string;
+}
+
+const { lead, highlight, line } = Astro.props;
+
+const segment = (px: number, py: number, ax: number, ay: number, bx: number, by: number) => {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const k = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(px - (ax + k * dx), py - (ay + k * dy));
+};
+const noise = (x: number, y: number) => {
+  const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+  return s - Math.floor(s);
+};
+const square = (x: number, y: number, r: number) => `M${x - r} ${y - r}h${2 * r}v${2 * r}h-${2 * r}Z`;
+
+let faint = "";
+let mid = "";
+let strong = "";
+const live: Array<[number, number]> = [];
+for (let y = 8; y < 320; y += 10) {
+  for (let x = 8; x < 600; x += 10) {
+    const d = Math.min(segment(x, y, 150, 330, 540, 40), segment(x, y, 540, 40, 410, 52), segment(x, y, 540, 40, 528, 170));
+    if (x < 330 && y < 150) continue;
+    if (d < 11) {
+      strong += square(x, y, 1.6);
+      live.push([x, y]);
+    } else if (d < 24) {
+      mid += square(x, y, 1.3);
+      live.push([x, y]);
+    } else if (x > 200 && noise(x, y) < 0.22) faint += square(x, y, 1.1);
+  }
+}
+---
+
+<a class="card" href={links.contact}>
+  <svg viewBox="0 0 600 320" aria-hidden="true" data-dots={JSON.stringify(live)}>
+    <path d={faint} opacity="0.1"></path>
+    <path d={mid} opacity="0.24"></path>
+    <path d={strong} opacity="0.46"></path>
+    <path class="lit" opacity="0.9"></path>
+  </svg>
+  <span class="text">
+    <span class="title">{lead}<br /><mark>{highlight}</mark></span>
+    <span class="line">{line}</span>
+  </span>
+  <span class="pill">Start building</span>
+</a>
+
+<style>
+  .card {
+    position: relative;
+    display: block;
+    flex: none;
+    width: calc(var(--u) * 600);
+    aspect-ratio: 600 / 320;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--raised);
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--fg);
+  }
+
+  .text {
+    position: absolute;
+    top: calc(var(--u) * 22);
+    left: calc(var(--u) * 24);
+    right: calc(var(--u) * 24);
+  }
+
+  .title {
+    display: block;
+    font-size: calc(var(--u) * 46);
+    line-height: 1.13;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  mark {
+    display: inline-block;
+    margin-top: calc(var(--u) * 4);
+    padding: 0 calc(var(--u) * 8);
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .line {
+    display: block;
+    max-width: calc(var(--u) * 300);
+    margin-top: calc(var(--u) * 16);
+    font-size: max(14px, calc(var(--u) * 18));
+    line-height: 1.4;
+    color: var(--dim);
+  }
+
+  .pill {
+    position: absolute;
+    left: calc(var(--u) * 24);
+    bottom: calc(var(--u) * 22);
+    display: flex;
+    align-items: center;
+    height: 35px;
+    padding: 0 12px;
+    border: 1px solid var(--strong);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+  }
+
+  .card:hover .pill {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+</style>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const svg of document.querySelectorAll<SVGSVGElement>("svg[data-dots]")) {
+    const dots: Array<[number, number]> = JSON.parse(svg.dataset.dots ?? "[]");
+    const lit = svg.querySelector(".lit");
+    let step = 0;
+    const twinkle = () => {
+      let path = "";
+      for (let i = 0; i < 9; i++) {
+        const s = Math.sin(i * 3.1 * 12.9898 + step * 1.7 * 78.233) * 43758.5453;
+        const dot = dots[Math.floor((s - Math.floor(s)) * dots.length)];
+        if (dot) path += `M${dot[0] - 2.2} ${dot[1] - 2.2}h4.4v4.4h-4.4Z`;
+      }
+      lit?.setAttribute("d", path);
+      step++;
+    };
+    twinkle();
+    if (!still.matches) setInterval(() => svg.isConnected && svg.getBoundingClientRect().height && twinkle(), 700);
+  }
+</script>

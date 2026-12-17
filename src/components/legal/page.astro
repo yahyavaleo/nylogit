@@ -1,0 +1,156 @@
+---
+import Base from "../../layouts/base.astro";
+import Bar from "../nav/bar.astro";
+import Footer from "../footer/footer.astro";
+import { updated } from "../../content/legal";
+
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+  sections: { title: string; text: string[] }[];
+}
+
+const { title, description, intro, sections } = Astro.props;
+const link = (text: string) =>
+  text
+    .replace(/contact@nylogit\.com/g, '<a href="mailto:contact@nylogit.com">contact@nylogit.com</a>')
+    .replace(/ico\.org\.uk/g, '<a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>')
+    .replace(/privacy policy\./g, '<a href="/privacy-policy">privacy policy</a>.');
+---
+
+<Base title={`${title} | NY Logit`} description={description} crumb={title}>
+  <Bar />
+  <main id="main" class="legal">
+    <div class="frame">
+      <header class="head cells-md">
+        <p class="date">Last updated: <time datetime="2026-12-17">{updated}</time></p>
+        <h1 class="title">{title}</h1>
+      </header>
+      <div class="body">
+        <p class="intro" set:html={link(intro)} />
+        {
+          sections.map((section) => (
+            <section class="section">
+              <h2>{section.title}</h2>
+              {section.text.map((text) => (
+                <p set:html={link(text)} />
+              ))}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal {
+    padding: var(--nav) var(--margin) 0;
+  }
+
+  .frame {
+    border-inline: 0.5px dashed var(--line);
+    border-bottom: 0.5px dashed var(--line);
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 128px max(24px, calc((100% - 720px) / 2)) 64px;
+    border-bottom: 0.5px dashed var(--line);
+  }
+
+  .date {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .title {
+    width: fit-content;
+    padding: 0 16px;
+    margin-left: -16px;
+    background: var(--bg);
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 1.075;
+    letter-spacing: -0.04em;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    width: 768px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 64px 24px 128px;
+  }
+
+  .intro {
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .section p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--dim);
+  }
+
+  .body :global(a) {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .body :global(a:hover) {
+    color: var(--brand);
+  }
+
+  @media (width < 768px) {
+    .legal {
+      padding: var(--nav) 0 0;
+    }
+
+    .frame {
+      border-inline: 0;
+    }
+
+    .head {
+      padding: 64px 24px 48px;
+    }
+
+    .title {
+      font-size: 50px;
+    }
+
+    .body {
+      padding: 48px 24px 96px;
+    }
+
+    .intro {
+      font-size: 18px;
+    }
+  }
+</style>

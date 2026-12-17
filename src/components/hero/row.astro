@@ -1,0 +1,71 @@
+---
+interface Props {
+  cells?: boolean;
+}
+
+const { cells = false } = Astro.props;
+---
+
+<div class="row">
+  <div class="fill" aria-hidden="true"></div>
+  <div class="step cells-lg wide" aria-hidden="true"></div>
+  <div class="step cells-md" aria-hidden="true"></div>
+  <div class:list={["content", { cells }]}><slot /></div>
+  <div class="step cells-md" aria-hidden="true"></div>
+  <div class="step cells-lg wide" aria-hidden="true"></div>
+  <div class="fill" aria-hidden="true"></div>
+</div>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 96px 96px auto 96px 96px minmax(0, 1fr);
+    border-right: 0.5px dashed var(--line);
+    border-bottom: 0.5px dashed var(--line);
+  }
+
+  .fill,
+  .content {
+    border-top: 0.5px dashed var(--line);
+    border-left: 0.5px dashed var(--line);
+  }
+
+  .step::before {
+    mask-position: 0 0;
+  }
+
+  .content {
+    width: 960px;
+    background: var(--bg);
+  }
+
+  @media (width < 1536px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) 96px auto 96px minmax(0, 1fr);
+    }
+
+    .wide {
+      display: none;
+    }
+  }
+
+  @media (width < 1280px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .step {
+      display: none;
+    }
+  }
+
+  @media (width < 1024px) {
+    .row {
+      grid-template-columns: 24px minmax(0, 1fr) 24px;
+    }
+
+    .content {
+      width: auto;
+    }
+  }
+</style>

@@ -1,0 +1,49 @@
+# NY Logit
+
+> NY Logit is an automation and growth company for brands going to global markets. It builds and runs its own
+> products, GTM AI, Sales AI, HiringScout and CallingScout, and uses the same systems for clients: automating
+> sourcing and competitor research, training AI agents for specialist tasks, running growth marketing, SEO and
+> GEO, and building custom software when existing tools don't fit.
+
+NY Logit only takes on work it has already done for itself and got results with, and clients talk directly to
+the people building their project, with no account manager in between. Clients include Mun Foods (70% faster
+delivery cycle with Sales AI), Dutton Sports (grown to $30k in monthly recurring revenue) and Intellectus
+Partners (an investment firm with $5B in assets under management). NY Logit is based in Lahore, Pakistan, and
+works remotely in English with companies in the United States, the United Kingdom, the United Arab Emirates
+and worldwide.
+
+Pricing: own products are subscriptions from $10 to $25 a month; brand services have a fixed fee of $1,000 to
+$2,000 plus a small commission on orders; custom software starts at $250 for small work, with ongoing
+arrangements around $3,000 a month. Contact: contact@nylogit.com.
+
+## Core pages
+
+- [Home](https://nylogit.com/): services, products, industries, FAQ and the contact form.
+- [Contact](https://nylogit.com/#contact): start a project.
+- [FAQ](https://nylogit.com/#faq): cost, timelines, ownership, technologies, process and location.
+- [Privacy policy](https://nylogit.com/privacy-policy): what data NY Logit collects and why.
+- [Legal notice](https://nylogit.com/legal-notice): publisher, hosting and contact details.
+
+## Services
+
+- [Automation](https://nylogit.com/#automation): supplier shortlists compared on price, terms and lead time, competitor tracking, results delivered to email, sheets or chat.
+- [AI Products](https://nylogit.com/#ai-products): AI agents trained on a client's own data for one specialist task.
+- [Growth Marketing](https://nylogit.com/#growth-marketing): search advertisement campaigns on high-intent keywords, timed for holidays, gifting seasons and payday.
+- [SEO & GEO](https://nylogit.com/#seo-geo): getting a brand cited by AI assistants, on its own site and on Reddit, review sites, YouTube and third-party articles.
+- [Software Development](https://nylogit.com/#software-development): custom software built around a team's work, with no per-seat fees.
+
+## Products
+
+- [GTM AI](https://gtm.nylogit.com): discover which countries are worth selling in, and what it takes to win there.
+- [Sales AI](https://sales.nylogit.com): run a distribution business with representatives in the field and daily deliveries.
+- [HiringScout](https://hiringscout.ai): AI interviews for every candidate, with a shortlist of the best for each role.
+- [CallingScout](https://callingscout.ai): voice AI for high-volume inbound and outbound calls that sticks to the designed dialogue.
+
+## Industries
+
+Trade, logistics, finance, recruitment and telecommunications.
+
+## Elsewhere
+
+- [Substack](https://yahyamateen.substack.com): articles by founder Yahya Mateen.
+- [LinkedIn](https://linkedin.com/company/nylogit): company page.

@@ -1,0 +1,357 @@
+---
+import Heading from "../ui/heading.astro";
+import Art from "./art.astro";
+import { intro, products } from "../../content/products";
+---
+
+<section class="products" id="products" aria-label="Products">
+  <div class="frame">
+    <div class="intro">
+      <Heading text={intro} />
+    </div>
+    <div class="grid" data-tabs>
+      <nav class="side" aria-label="Product list">
+        <ul class="tabs cells">
+          {
+            products.map(({ name, slug }, i) => (
+              <li class="tab" data-tab={slug}>
+                <a href={`#${slug}`} aria-current={i === 0 ? "true" : undefined}>
+                  {name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="filler cells-md" aria-hidden="true"></div>
+      </nav>
+      <div class="list">
+        {
+          products.map(({ slug, href, title, text, points }) => (
+            <article class="item" id={slug} data-item>
+              <h3 class="title">{title}</h3>
+              <p class="text">{text}</p>
+              <ul class="points">
+                {points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              <a class="button" href={href} target="_blank" rel="noopener">
+                Visit
+              </a>
+            </article>
+          ))
+        }
+        <div class="after"><Art /></div>
+      </div>
+      <div class="panel"><Art /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .products {
+    padding: 0 var(--margin);
+  }
+
+  .frame {
+    padding-bottom: 128px;
+    border-inline: 0.5px dashed var(--line);
+  }
+
+  .intro {
+    padding: 192px 24px 128px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 4px;
+    border-top: 0.5px dashed var(--line);
+    border-bottom: 0.5px dashed var(--line);
+    background: var(--bg);
+  }
+
+  .side {
+    position: sticky;
+    top: var(--nav);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    grid-column: span 2;
+    height: calc(100dvh - var(--nav));
+    border-right: 0.5px dashed var(--line);
+    background: var(--bg);
+  }
+
+  .tabs {
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+  }
+
+  .tab {
+    position: relative;
+    border-top: 0.5px dashed var(--line);
+    background: var(--bg);
+  }
+
+  .tab:last-child {
+    border-bottom: 0.5px dashed var(--line);
+  }
+
+  .tab a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .tab a:hover,
+  .tab a[aria-current] {
+    color: var(--fg);
+  }
+
+  .tab::before,
+  .tab::after {
+    content: "";
+    position: absolute;
+    display: none;
+    background: var(--fg);
+  }
+
+  .tab::before {
+    top: -0.5px;
+    bottom: 0;
+    left: -0.5px;
+    width: 1px;
+  }
+
+  .tab::after {
+    top: -0.5px;
+    right: 0;
+    left: -0.5px;
+    height: 1px;
+  }
+
+  .tab:hover::before,
+  .tab:has([aria-current])::before,
+  .tab:has([aria-current])::after {
+    display: block;
+  }
+
+  .filler {
+    flex: 1;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    grid-column: span 3;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-height: calc(100dvh - var(--nav));
+    max-width: 640px;
+    padding: 24px 48px 24px 24px;
+  }
+
+  .title {
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+  }
+
+  .text {
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .points {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 16px;
+    list-style: disc outside;
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 160px;
+    min-height: 35px;
+    padding: 4px 12px;
+    border: 1px solid var(--inverse);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  a.button:hover {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  .panel {
+    position: sticky;
+    top: var(--nav);
+    grid-column: span 7;
+    height: calc(100dvh - var(--nav));
+  }
+
+  .panel :global(.art) {
+    height: 100%;
+  }
+
+  .after {
+    display: none;
+  }
+
+  @media (width < 1280px) {
+    .side {
+      grid-column: span 3;
+    }
+
+    .list {
+      grid-column: span 9;
+      gap: 128px;
+    }
+
+    .item {
+      min-height: 0;
+      padding-right: 24px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .after {
+      display: block;
+      margin: 0 24px 24px;
+    }
+
+    .after :global(.art) {
+      aspect-ratio: 1120 / 1200;
+    }
+  }
+
+  @media (width < 1024px) {
+    .frame {
+      padding-bottom: 96px;
+    }
+
+    .intro {
+      padding: 128px 24px 96px;
+    }
+  }
+
+  @media (width < 768px) {
+    .products {
+      padding: 0;
+    }
+
+    .frame {
+      padding-bottom: 64px;
+      border: 0;
+    }
+
+    .intro {
+      padding: 96px 22px 64px;
+    }
+
+    .grid {
+      display: block;
+    }
+
+    .side {
+      height: auto;
+      border-right: 0;
+      border-bottom: 0.5px dashed var(--line);
+    }
+
+    .tabs {
+      flex-direction: row;
+      overflow-x: auto;
+      padding: 0 24px;
+      scrollbar-width: none;
+    }
+
+    .tab {
+      flex: none;
+      border-top: 0;
+      border-left: 0.5px dashed var(--line);
+    }
+
+    .tab:last-child {
+      border-right: 0.5px dashed var(--line);
+      border-bottom: 0;
+    }
+
+    .tab a {
+      padding: 8px 24px 8px 12px;
+      white-space: nowrap;
+    }
+
+    .tab::after {
+      display: none !important;
+    }
+
+    .filler {
+      display: none;
+    }
+
+    .list {
+      gap: 64px;
+    }
+
+    .title {
+      font-size: 32px;
+    }
+
+    .item {
+      gap: 24px;
+      scroll-margin-top: calc(var(--nav) + 37px);
+    }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
+    const tabs = root.querySelector<HTMLElement>(".tabs")!;
+    const links = new Map([...root.querySelectorAll<HTMLAnchorElement>("[data-tab] a")].map((a) => [a.hash.slice(1), a]));
+    const show = (id: string) => {
+      for (const [key, link] of links) {
+        if (key === id) {
+          link.setAttribute("aria-current", "true");
+          tabs.scrollTo({ left: link.parentElement!.offsetLeft - 24, behavior: "smooth" });
+        } else link.removeAttribute("aria-current");
+      }
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) show(entry.target.id);
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    for (const item of root.querySelectorAll<HTMLElement>("[data-item]")) observer.observe(item);
+  }
+</script>

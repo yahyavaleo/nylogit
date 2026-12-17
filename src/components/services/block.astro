@@ -1,0 +1,277 @@
+---
+import { links } from "../../content/links";
+
+interface Props {
+  name: string;
+  slug: string;
+  hook: string;
+  text: string;
+  points: { title: string; text: string }[];
+}
+
+const { name, slug, hook, text, points } = Astro.props;
+---
+
+<section class="block" id={slug} aria-labelledby={`${slug}-hook`}>
+  <div class="frame">
+    <div class="cells-lg top">
+      <div class="title">
+        <p class="label">{name}</p>
+        <h2 class="hook" id={`${slug}-hook`}>{hook}</h2>
+      </div>
+    </div>
+    <div class="cells-md lead">
+      <div class="row">
+        <div class="text"><p>{text}</p></div>
+        <div class="action"><a class="button" href={links.contact}>Book demo</a></div>
+      </div>
+    </div>
+    <div class="show"><slot /></div>
+    <div class="cells points">
+      <div class="cells-md inner">
+        <ul class="list">
+          {
+            points.map((point) => (
+              <li class="point">
+                <h3 class="name">{point.title}</h3>
+                <p class="line">{point.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .block {
+    padding: 0 var(--margin);
+  }
+
+  .frame {
+    padding-bottom: 128px;
+    border-inline: 0.5px dashed var(--line);
+  }
+
+  .top {
+    z-index: 1;
+  }
+
+  .title {
+    position: relative;
+    z-index: 1;
+    width: 1152px;
+    max-width: calc(100% - 48px);
+    margin: 0 auto -24px;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-width: 192px;
+    height: 48px;
+    padding: 0 16px;
+    border-top: 0.5px dashed var(--line);
+    border-left: 0.5px dashed var(--line);
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hook {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-width: 480px;
+    min-height: 72px;
+    padding: 0 16px;
+    background-color: var(--bg);
+    background-image: var(--dots);
+    background-size: 8px;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.075;
+    letter-spacing: -0.035em;
+  }
+
+  .lead {
+    padding-top: 48px;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    width: min(1232px, 96.25%);
+    margin: 0 auto;
+  }
+
+  .text,
+  .action {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    border-top: 0.5px dashed var(--line);
+    border-left: 0.5px dashed var(--line);
+    background: var(--bg);
+  }
+
+  .text {
+    flex: 1;
+    max-width: 672px;
+    min-height: 96px;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .action {
+    flex: none;
+    width: 288px;
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 35px;
+    padding: 4px 12px;
+    border: 1px solid var(--inverse);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .button:hover {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  .show {
+    border-top: 0.5px dashed var(--line);
+    border-bottom: 0.5px dashed var(--line);
+  }
+
+  .points {
+    border-bottom: 0.5px dashed var(--line);
+  }
+
+  .inner {
+    width: 1152px;
+    max-width: calc(100% - 48px);
+    margin: 0 auto;
+    padding-top: 48px;
+  }
+
+  .list {
+    display: flex;
+  }
+
+  .point {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 144px;
+    padding: 24px;
+    border-top: 0.5px dashed var(--line);
+    border-left: 0.5px dashed var(--line);
+    background: var(--bg);
+  }
+
+  .point:last-child {
+    border-right: 0.5px dashed var(--line);
+  }
+
+  .name {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-transform: uppercase;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .line {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--dim);
+    text-wrap: pretty;
+    text-box: trim-both cap alphabetic;
+  }
+
+  @media (width >= 1536px) {
+    .label,
+    .hook {
+      margin-left: -96px;
+    }
+  }
+
+  @media (width < 1024px) {
+    .frame {
+      padding-bottom: 96px;
+    }
+
+    .points {
+      display: none;
+    }
+  }
+
+  @media (width < 768px) {
+    .block {
+      padding: 0;
+    }
+
+    .frame {
+      padding-bottom: 48px;
+      border: 0;
+    }
+
+    .title {
+      margin-bottom: 0;
+      border-right: 0.5px dashed var(--line);
+    }
+
+    .hook {
+      min-width: 0;
+      padding: 12px;
+      font-size: 42px;
+    }
+
+    .label {
+      padding: 0 12px;
+    }
+
+    .lead {
+      padding-top: 24px;
+    }
+
+    .row {
+      width: calc(100% - 48px);
+      flex-direction: column;
+      border-right: 0.5px dashed var(--line);
+    }
+
+    .text {
+      padding: 12px;
+    }
+
+    .action {
+      width: auto;
+      padding: 24px 12px;
+    }
+
+    .button {
+      width: fit-content;
+    }
+  }
+</style>

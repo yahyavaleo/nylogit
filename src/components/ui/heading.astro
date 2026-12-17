@@ -1,0 +1,134 @@
+---
+interface Props {
+  text: string;
+  as?: "h1" | "h2";
+}
+
+const { text, as: Tag = "h2" } = Astro.props;
+const words = text.split(" ");
+---
+
+<Tag class="heading" data-reveal="pending">
+  <span class="sr-only">{text}</span>
+  {
+    words.map((word, i) => (
+      <span class="word" aria-hidden="true" style={`--word: ${i}`}>
+        <span class="cursor" />
+        {word}
+      </span>
+    ))
+  }
+</Tag>
+
+<style>
+  .heading {
+    --row: 63px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .heading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--line);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='63'%3E%3Cpath d='M0 .25H2M0 58.75H2' stroke='black' stroke-width='.5'/%3E%3C/svg%3E");
+    mask-size: 4px var(--row);
+  }
+
+  .word {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    height: 59px;
+    margin-bottom: 4px;
+    padding: 0 2.5px;
+    border-inline: 0.5px dashed var(--line);
+  }
+
+  .cursor {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    visibility: hidden;
+    background-image: var(--dots-dense);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .heading {
+      --beat: 30ms;
+    }
+
+    .heading[data-reveal="pending"] .word {
+      color: transparent;
+    }
+
+    .heading[data-reveal="playing"] .word {
+      animation: word-in var(--beat) backwards;
+      animation-delay: calc((var(--word) * 2 + 3) * var(--beat));
+    }
+
+    .heading[data-reveal="playing"] .cursor {
+      animation: cursor-on var(--beat);
+      animation-delay: calc((var(--word) * 2 + 2) * var(--beat));
+    }
+  }
+
+  @keyframes word-in {
+    from {
+      color: transparent;
+    }
+  }
+
+  @keyframes cursor-on {
+    from,
+    to {
+      visibility: visible;
+    }
+  }
+
+  @media (width < 1024px) {
+    .heading {
+      justify-content: flex-start;
+      font-size: 50px;
+      text-align: left;
+    }
+
+    .heading::after {
+      display: none;
+    }
+
+    .word {
+      height: 52px;
+      margin-bottom: 2px;
+    }
+  }
+</style>
+
+<script>
+  const headings = document.querySelectorAll<HTMLElement>(".heading[data-reveal]");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        (entry.target as HTMLElement).dataset.reveal = "playing";
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.6 },
+  );
+  for (const heading of headings) observer.observe(heading);
+</script>

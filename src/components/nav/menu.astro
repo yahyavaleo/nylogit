@@ -1,0 +1,291 @@
+---
+import Logo from "../ui/logo.astro";
+import { links } from "../../content/links";
+import { panels } from "../../content/nav";
+---
+
+<dialog class="menu" id="menu" aria-label="Menu" data-menu>
+  <div class="sheet">
+    <header class="top">
+      <button class="icon" type="button" aria-label="Back" data-back hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+      </button>
+      <a class="logo" href={links.home} aria-label="NY Logit home" data-logo><Logo size={32} /></a>
+      <p class="title" data-title></p>
+      <button class="icon" type="button" aria-label="Close menu" data-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </header>
+    <div class="body" data-body>
+      <ul class="list" data-main>
+        {
+          panels.map(({ id, label }) => (
+            <li>
+              <button class="row more" type="button" data-sub={id} data-label={label}>
+                <span>{label}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </li>
+          ))
+        }
+        <li><a class="row" href={links.projects}>Projects</a></li>
+        <li>
+          <span class="row muted">Studio <span class="tag">Work in progress</span></span>
+        </li>
+        <li><a class="row" href={links.articles} target="_blank" rel="noopener">Articles</a></li>
+      </ul>
+      {
+        panels.map(({ id, items }) => (
+          <ul class="list" data-view={id} hidden>
+            {items.map(({ name, href }) => (
+              <li>
+                <a class="row" href={href}>
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+    <footer class="bottom">
+      <a class="button brand" href={links.contact}>Start building</a>
+      <a class="button primary" href={links.contact}>Contact</a>
+    </footer>
+  </div>
+</dialog>
+
+<style>
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .menu::backdrop {
+    background: transparent;
+  }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+
+  .top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav);
+    padding: 0 16px 0 var(--margin);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu[data-sub] .top {
+    padding-left: 16px;
+  }
+
+  .logo {
+    display: flex;
+    flex: none;
+  }
+
+  .logo[hidden],
+  .icon[hidden],
+  .list[hidden] {
+    display: none;
+  }
+
+  .title {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+  }
+
+  .icon:hover {
+    background: var(--bg-dim);
+  }
+
+  svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .body {
+    flex: 1;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .row {
+    display: block;
+    width: 100%;
+    padding: 16px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--fg);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-box: trim-both cap alphabetic;
+    cursor: pointer;
+  }
+
+  .more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+  }
+
+  .muted {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--faint);
+    cursor: default;
+  }
+
+  .tag {
+    padding: 7px 10px;
+    background: var(--inverse);
+    color: var(--on-inverse);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    text-box: normal;
+  }
+
+  .bottom {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 8px 16px;
+    border: 1px solid;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brand {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #0a0a0a;
+  }
+
+  .brand:hover {
+    border-color: var(--inverse);
+    background: var(--inverse);
+    color: var(--brand);
+  }
+
+  .primary {
+    border-color: var(--inverse);
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  .primary:hover {
+    background: var(--bg);
+    color: var(--fg);
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>("[data-menu]")!;
+  const opener = document.querySelector<HTMLButtonElement>("[data-open-menu]");
+  const main = menu.querySelector<HTMLElement>("[data-main]")!;
+  const back = menu.querySelector<HTMLButtonElement>("[data-back]")!;
+  const logo = menu.querySelector<HTMLElement>("[data-logo]")!;
+  const title = menu.querySelector<HTMLElement>("[data-title]")!;
+  const body = menu.querySelector<HTMLElement>("[data-body]")!;
+  const subs = [...menu.querySelectorAll<HTMLElement>("[data-view]")];
+  let last: HTMLElement | null = null;
+
+  function show(id: string | null, label = "") {
+    menu.toggleAttribute("data-sub", id !== null);
+    main.hidden = id !== null;
+    back.hidden = id === null;
+    logo.hidden = id !== null;
+    title.textContent = label;
+    for (const sub of subs) sub.hidden = sub.dataset.view !== id;
+    body.scrollTop = 0;
+    (id ? back : last)?.focus({ preventScroll: true });
+  }
+
+  opener?.addEventListener("click", () => {
+    last = null;
+    show(null);
+    menu.showModal();
+    document.documentElement.style.overflow = "hidden";
+  });
+
+  menu.addEventListener("close", () => {
+    document.documentElement.style.overflow = "";
+    opener?.focus();
+  });
+
+  menu.querySelector("[data-close]")?.addEventListener("click", () => menu.close());
+  for (const button of menu.querySelectorAll<HTMLButtonElement>("[data-sub]")) {
+    button.addEventListener("click", () => {
+      last = button;
+      show(button.dataset.sub!, button.dataset.label);
+    });
+  }
+  back.addEventListener("click", () => show(null));
+  for (const link of menu.querySelectorAll("a")) link.addEventListener("click", () => menu.close());
+
+  addEventListener("resize", () => innerWidth >= 1024 && menu.open && menu.close());
+</script>

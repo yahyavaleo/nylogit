@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/base.astro";
+import Bar from "../components/nav/bar.astro";
+import Hero from "../components/hero/hero.astro";
+import Strip from "../components/strip.astro";
+import Industries from "../components/industries.astro";
+import Block from "../components/services/block.astro";
+import Automation from "../components/services/automation.astro";
+import Interview from "../components/services/interview.astro";
+import Growth from "../components/services/growth.astro";
+import Search from "../components/services/search.astro";
+import Sales from "../components/services/sales.astro";
+import Products from "../components/products/products.astro";
+import Enterprise from "../components/enterprise.astro";
+import Stack from "../components/stack.astro";
+import Faq from "../components/faq.astro";
+import Contact from "../components/contact.astro";
+import Footer from "../components/footer/footer.astro";
+import { services } from "../content/services";
+import { site, faqPage } from "../content/site";
+---
+
+<Base title={site.title} description={site.description} graph={[faqPage]}>
+  <Bar />
+  <main id="main">
+    <Hero />
+    <Strip />
+    <Industries />
+    <div id="projects">
+      {
+        services.map((service) => (
+          <Block {...service}>
+            {service.slug === "automation" ? (
+              <Automation />
+            ) : service.slug === "ai-products" ? (
+              <Interview />
+            ) : service.slug === "growth-marketing" ? (
+              <Growth />
+            ) : service.slug === "seo-geo" ? (
+              <Search />
+            ) : (
+              <Sales />
+            )}
+          </Block>
+        ))
+      }
+    </div>
+    <Products />
+    <Enterprise />
+    <Stack />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

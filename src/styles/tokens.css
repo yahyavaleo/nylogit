@@ -1,0 +1,54 @@
+:root {
+  --brand: #ed3327;
+
+  /* One artboard pixel: true size from 1440 up, shrinking with the window down to 1024. */
+  --u: clamp(0.7111px, calc(100vw / 1440), 1px);
+  --nav: 67px;
+  --margin: max(24px, calc((100vw - 1920px) / 2));
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --fast: 150ms;
+  --slow: 300ms;
+}
+
+@media (width < 1024px) {
+  :root {
+    --u: 1px;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --raised: #141414;
+  --bg-dim: #1f1f1f;
+  --fg: #f2f2f2;
+  --dim: #b9b9b9;
+  --faint: #797979;
+  --line: #353535;
+  --hairline: #262626;
+  --strong: #f2f2f2;
+  --inverse: #f2f2f2;
+  --on-inverse: #0a0a0a;
+  --focus: #f2f2f2;
+  --dots: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' opacity='0.6' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='0.75' cy='0.75' r='0.75' fill='%23ffffff'/%3E%3Ccircle cx='4.75' cy='4.75' r='0.75' fill='%23ffffff'/%3E%3C/svg%3E");
+  --dots-dense: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' opacity='0.6' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='0.75' cy='0.75' r='0.75' fill='%23ffffff'/%3E%3Ccircle cx='3.75' cy='3.75' r='0.75' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --raised: #f5f5f5;
+  --bg-dim: #ededed;
+  --fg: #0a0a0a;
+  --dim: #4a4a4a;
+  --faint: #797979;
+  --line: #d6d6d6;
+  --hairline: #ededed;
+  --strong: #0a0a0a;
+  --inverse: #0a0a0a;
+  --on-inverse: #ffffff;
+  --focus: #0a0a0a;
+  --dots: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='0.75' cy='0.75' r='0.75' fill='%230a0a0a'/%3E%3Ccircle cx='4.75' cy='4.75' r='0.75' fill='%230a0a0a'/%3E%3C/svg%3E");
+  --dots-dense: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='0.75' cy='0.75' r='0.75' fill='%230a0a0a'/%3E%3Ccircle cx='3.75' cy='3.75' r='0.75' fill='%230a0a0a'/%3E%3C/svg%3E");
+}

@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/base.astro";
+import Bar from "../components/nav/bar.astro";
+import Footer from "../components/footer/footer.astro";
+import { links } from "../content/links";
+---
+
+<Base title="Page not found | NY Logit" description="This page doesn't exist. Go back to the NY Logit home page." type="WebPage">
+  <meta slot="head" name="robots" content="noindex" />
+  <Bar />
+  <main id="main" class="missing">
+    <div class="frame cells-md">
+      <div class="box">
+        <p class="code">Error 404</p>
+        <h1 class="title">This page doesn't exist.</h1>
+        <p class="text">It may have moved, or the link may be wrong.</p>
+        <a class="button" href={links.home}>Back to home</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .missing {
+    padding: var(--nav) var(--margin) 0;
+  }
+
+  .frame {
+    display: grid;
+    place-items: center;
+    min-height: calc(100dvh - var(--nav));
+    padding: 96px 24px;
+    border-inline: 0.5px dashed var(--line);
+    border-bottom: 0.5px dashed var(--line);
+  }
+
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 48px;
+    background: var(--bg);
+    border: 0.5px dashed var(--line);
+    text-align: center;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .title {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.075;
+    letter-spacing: -0.035em;
+  }
+
+  .text {
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--dim);
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 200px;
+    min-height: 45px;
+    padding: 8px 32px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #0a0a0a;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .button:hover {
+    background: var(--inverse);
+    color: var(--brand);
+  }
+
+  @media (width < 768px) {
+    .missing {
+      padding: var(--nav) 0 0;
+    }
+
+    .frame {
+      border-inline: 0;
+    }
+
+    .box {
+      padding: 32px 24px;
+    }
+
+    .title {
+      font-size: 36px;
+    }
+  }
+</style>

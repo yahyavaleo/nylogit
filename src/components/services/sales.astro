@@ -1,0 +1,149 @@
+---
+import { items, results, rest, view } from "../../scripts/show/sales";
+import { thumbs } from "../../scripts/show/thumbs";
+
+const start = view(rest);
+const style = Object.entries(start.vars)
+  .map(([key, value]) => `--${key}: ${value}`)
+  .join("; ");
+---
+
+<div class="stage" data-fit data-show="sales" style={style}>
+<div class="board" aria-hidden="true" style="font-family: var(--font-sans); color: #f2f2f2; font-variant-numeric: tabular-nums">
+<div style="position: absolute; left: 104px; top: 32px; width: 1232px; height: 600px; box-sizing: border-box; display: flex; background: #111111; border: 1px solid #353535; border-radius: 12px 12px 0 0; overflow: hidden">
+
+<div style="width: 41px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; box-sizing: border-box; border-right: 1px solid #353535; background: #0e0e0e">
+<div style="width: 100%; height: 41px; flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #353535; margin-bottom: 6px"><svg width="21" height="21" viewBox="0 0 100 100"><rect width="100" height="100" rx="3" fill="var(--brand)"/><path d="M50 48V11M50 48L23.8 21.8M50 48L76.2 21.8M50 48H13M50 48H87" stroke="#080808" stroke-width="10.5"/><path d="M25 75L50 49.5L75 75M50 52V89" fill="none" stroke="var(--brand)" stroke-width="19" stroke-miterlimit="10"/><path d="M25 75L50 49.5L75 75M50 52V89" fill="none" stroke="#fff" stroke-width="10.5" stroke-miterlimit="10"/></svg></div>
+<span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v-6M12 20V5M18 20v-9"/></svg></span><span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: #1f1f1f; border-radius: 4px; color: #f2f2f2"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg></span><span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1-5h14l1 5M4 10v10h16V10M4 10h16M9 20v-5h6v5"/></svg></span><span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2l2.5 11h11L21 7H6.5"/></svg></span><span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg></span><span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #797979"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
+</div>
+
+<div style="width: 220px; flex: none; display: flex; flex-direction: column; background: #101010; border-right: 1px solid #353535">
+<div style="height: 41px; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid #353535; font-size: 13px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9b9b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Sales</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 6px 6px"><div style="height: 32px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 13px; background: #1f1f1f; border-radius: 4px; color: #f2f2f2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg>Orders</div><div style="height: 32px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 13px; color: #b9b9b9"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Invoices</div><div style="height: 32px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 13px; color: #b9b9b9"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Deliveries</div><div style="height: 32px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 13px; color: #b9b9b9"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.2"/></svg>Payments</div></div>
+</div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="height: 41px; flex: none; box-sizing: border-box; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid #353535; font-size: 13px; color: #797979">Orders <span style="color: #5c5c5c; margin: 0 6px">/</span><span style="color: #f2f2f2">Add order</span></div>
+<div style="position: relative; flex: 1; padding: 22px 32px 0">
+
+<div style="position: relative; box-sizing: border-box; height: 112px; padding: 16px 24px; background: var(--brand); border-radius: 8px; color: #ffffff">
+<div style="font-size: 12px; opacity: 0.8">New order <span style="font-weight: 500; opacity: 1; margin-left: 8px">Not saved yet</span></div>
+<div style="margin-top: 2px; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em">Brooklyn Corner Market</div>
+<div style="height: 1px; background: rgba(255, 255, 255, 0.25); margin: 10px 0 10px"></div>
+<div style="display: flex; gap: 26px; font-size: 13px"><span style="display: flex; align-items: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.9-7 8-7s7.4 2.6 8 7"/></svg>Mike Turner</span><span style="display: flex; align-items: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.3"/></svg>Retail</span><span style="display: flex; align-items: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Resale certificate</span><span style="display: flex; align-items: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Net 30</span></div>
+<span style="position: absolute; top: 18px; right: 20px; height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #ffffff; border-radius: 4px; font-size: 12px; font-weight: 500; color: #111111"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l5 5-5 5M12 19h8"/></svg>Fast mode</span>
+</div>
+
+<div style="display: flex; gap: 28px; margin-top: 16px">
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #b9b9b9"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2l2.5 11h11L21 7H6.5"/></svg>ITEMS <span style="font-weight: 400; color: #797979"><span data-text="count">{start.texts.count}</span></span></div>
+<div style="display: flex; flex-direction: column; margin-top: 6px">
+<div class="if" data-empty hidden={!start.empty}><div style="height: 48px; display: flex; align-items: center; font-size: 13px; color: #5c5c5c">No items yet. Type below to add one.</div></div>
+{items.map((it, i) => (
+<div class="item" data-item hidden={i >= start.count} style="height: 50px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 4px; border-bottom: 1px solid #222222">
+<span style={`width: 32px; height: 32px; flex: none; border-radius: 6px; background: ${thumbs[it.thumb]}`}></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 13px; font-weight: 500">{it.name}</span><span style="font-size: 12px; color: #797979">{it.qty}</span></span>
+<span style="font-size: 13px">{it.line}</span>
+</div>
+))}
+</div>
+</div>
+<div style="width: 300px; flex: none">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #b9b9b9; margin-bottom: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>BILL</div>
+<div style="display: flex; justify-content: space-between; align-items: center; height: 28px; font-size: 13px; color: #b9b9b9"><span>Value at list price</span><span style="color: #f2f2f2"><span data-text="list">{start.texts.list}</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; height: 28px; font-size: 13px; color: #b9b9b9"><span>Discounts</span><span style="color: #f2f2f2"><span data-text="disc">{start.texts.disc}</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; height: 28px; font-size: 13px; color: #b9b9b9"><span>Sales tax 8.875%</span><span style="color: #f2f2f2"><span data-text="gst">{start.texts.gst}</span></span></div>
+<div style="height: 1px; background: #353535; margin: 4px 0"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; height: 36px; font-size: 13px"><span style="font-weight: 500">Total</span><span><span style="font-size: 13px; color: #797979; margin-right: 6px">USD</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span data-text="total">{start.texts.total}</span></span></span></div>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 386px; border-top: 1px solid #353535"></div>
+<div style="position: absolute; left: 50%; top: 402px; width: 600px; margin-left: -300px">
+<div style="position: absolute; left: 0; right: 0; bottom: 78px; box-sizing: border-box; padding: 4px; background: #161616; border: 1px solid #353535; border-radius: 8px; box-shadow: 0 -16px 50px rgba(0, 0, 0, 0.55); opacity: var(--drop-opacity); transform: translateY(calc(var(--drop-shift) * 1px)); transition: opacity 0.2s, transform 0.2s">
+{results.map((r, i) => (
+<div class="result" data-result hidden={!start.shown.includes(i)} data-on={start.pick === i ? "" : undefined} style="height: 46px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 10px; border-radius: 6px; transition: background 0.2s">
+<span style={`width: 30px; height: 30px; flex: none; border-radius: 6px; background: ${thumbs[r.thumb]}`}></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px">{r.name}</span><span style="font-size: 11px; color: #797979">{r.meta}</span></span>
+<span style="font-size: 13px; font-weight: 500"><span style="font-size: 10px; font-weight: 400; color: #797979; margin-right: 4px">USD</span>{r.price}</span>
+</div>
+))}
+</div>
+<div style="height: 44px; box-sizing: border-box; display: flex; align-items: center; padding: 0 14px; background: #161616; border: 1px solid #b9b9b9; border-radius: 8px; font-size: 15px; white-space: pre">
+<span style="font-weight: 500; color: #f2f2f2"><span data-text="product">{start.texts.product}</span></span><span style="color: #f2f2f2"><span data-text="typed">{start.texts.typed}</span></span><span style="width: 1px; height: 18px; background: #f2f2f2; animation: caret 1s steps(1) infinite"></span><span style="color: #5c5c5c"><span data-text="ghost">{start.texts.ghost}</span></span>
+</div>
+<div style="margin-top: 8px; font-size: 12px; color: #797979">For example: lays 12 with 5% off</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<style>
+  @keyframes caret {
+    0%,
+    49% {
+      opacity: 1;
+    }
+
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .if {
+    display: contents;
+  }
+
+  .if[hidden],
+  .item[hidden],
+  .result[hidden] {
+    display: none !important;
+  }
+
+  .result {
+    background: transparent;
+  }
+
+  .result[data-on] {
+    background: #262626;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage :global(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { next, rest, view } from "../../scripts/show/sales";
+  import { paint, ticker } from "../../scripts/ticker";
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-show="sales"]')) {
+    const texts = [...root.querySelectorAll<HTMLElement>("[data-text]")];
+    const items = [...root.querySelectorAll<HTMLElement>("[data-item]")];
+    const results = [...root.querySelectorAll<HTMLElement>("[data-result]")];
+    const empty = root.querySelector<HTMLElement>("[data-empty]");
+    ticker(
+      root,
+      100,
+      next,
+      (tick) => {
+        const state = view(tick);
+        paint(root, state.vars);
+        for (const el of texts) el.textContent = state.texts[el.dataset.text as keyof typeof state.texts];
+        items.forEach((el, i) => (el.hidden = i >= state.count));
+        results.forEach((el, i) => {
+          el.hidden = !state.shown.includes(i);
+          el.toggleAttribute("data-on", state.pick === i);
+        });
+        if (empty) empty.hidden = !state.empty;
+      },
+      rest,
+    );
+  }
+</script>

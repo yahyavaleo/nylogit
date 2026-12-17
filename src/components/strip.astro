@@ -1,0 +1,250 @@
+---
+import { getImage } from "astro:assets";
+import mun from "../assets/logos/mun.png";
+import { clients, tools } from "../content/strip";
+
+const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>("../assets/logos/*.svg", { eager: true });
+const icon = (name: string) => icons[`../assets/logos/${name}.svg`]?.default;
+const mask = await getImage({ src: mun, height: 64, format: "webp" });
+---
+
+<section class="strip" aria-label="Tools we build with and client results">
+  <div class="row tools">
+    <ul class="track">
+      {
+        [...tools, ...tools].map((name, i) => {
+          const Icon = icon(name.toLowerCase());
+          return (
+            <li class="tool" aria-hidden={i >= tools.length ? "true" : undefined}>
+              {Icon && <Icon class="mark" aria-hidden="true" />}
+              <span>{name}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+  <div class="gap" aria-hidden="true"></div>
+  <ul class="row clients">
+    {
+      clients.map(({ name, logo, metric, caption, href }) => {
+        const Logo = icon(logo);
+        return (
+          <li>
+            <a class="client" href={href} target="_blank" rel="noopener">
+              <span class="logo">
+                {logo === "mun" ? (
+                  <span class="mun" role="img" aria-label={name} style={`--src: url(${mask.src})`} />
+                ) : (
+                  Logo && <Logo class={logo} role="img" aria-label={name} />
+                )}
+              </span>
+              <span class="metric">{metric}</span>
+              <span class="caption">{caption} →</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .strip {
+    padding: 0 var(--margin);
+  }
+
+  .row {
+    display: flex;
+    border: 0.5px dashed var(--line);
+  }
+
+  .tools {
+    overflow: hidden;
+  }
+
+  .track {
+    display: flex;
+    width: 100%;
+  }
+
+  .tool {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 72px;
+    border-right: 0.5px dashed var(--line);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .tool:nth-child(9) {
+    border-right: 0;
+  }
+
+  .tool:nth-child(n + 10) {
+    display: none;
+  }
+
+  .mark {
+    width: 20px;
+    height: 20px;
+  }
+
+  .gap {
+    height: 24px;
+    border-inline: 0.5px dashed var(--line);
+  }
+
+  .clients > li {
+    flex: 1;
+    border-right: 0.5px dashed var(--line);
+  }
+
+  .clients > li:last-child {
+    border-right: 0;
+  }
+
+  .client {
+    display: flex;
+    align-items: center;
+    height: 72px;
+  }
+
+  .client > span {
+    flex: 1;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .mun {
+    width: 36px;
+    height: 32px;
+    background: currentColor;
+    mask: var(--src) center / contain no-repeat;
+  }
+
+  .dutton {
+    width: 63px;
+    height: 30px;
+  }
+
+  .intellectus {
+    width: 64px;
+    height: 34px;
+  }
+
+  .metric {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--fg) 16%, transparent) 1px, transparent 1.3px);
+    background-size: 6px 6px;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  .caption {
+    padding-left: 22px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--dim);
+    transition: color var(--fast) var(--ease);
+  }
+
+  .client:hover .caption {
+    color: var(--fg);
+  }
+
+  @media (width < 1024px) {
+    .strip {
+      padding: 0 24px;
+    }
+
+    .track {
+      width: max-content;
+      animation: marquee 40s linear infinite;
+    }
+
+    .tool {
+      flex: none;
+      padding: 0 28px;
+    }
+
+    .tool:nth-child(9) {
+      border-right: 0.5px dashed var(--line);
+    }
+
+    .tool:nth-child(n + 10) {
+      display: flex;
+    }
+
+    .clients {
+      flex-direction: column;
+    }
+
+    .clients > li {
+      border-right: 0;
+      border-bottom: 0.5px dashed var(--line);
+    }
+
+    .clients > li:last-child {
+      border-bottom: 0;
+    }
+
+    .client {
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 16px;
+    }
+
+    .client > span {
+      flex: none;
+    }
+
+    .logo {
+      width: 72px;
+      justify-content: flex-start;
+    }
+
+    .metric {
+      margin-left: auto;
+      height: auto;
+      background: none;
+      font-size: 24px;
+    }
+
+    .caption {
+      max-width: 120px;
+      padding-left: 0;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tools {
+      overflow-x: auto;
+    }
+
+    .track {
+      animation: none;
+    }
+  }
+</style>

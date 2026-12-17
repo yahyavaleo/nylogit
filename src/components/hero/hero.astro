@@ -1,0 +1,291 @@
+---
+import Row from "./row.astro";
+import Tooltip from "../ui/tooltip.astro";
+import { hero } from "../../content/hero";
+
+const words = hero.title.split(" ");
+---
+
+<section class="hero" id="top">
+  <Row cells>
+    <div class="banner-wrap">
+      <Tooltip id="banner-tip" text="Work in progress">
+        <button class="banner" type="button" aria-disabled="true" aria-describedby="banner-tip">
+          <span class="text">{hero.banner.text}</span>
+          <span class="more">{hero.banner.more}</span>
+        </button>
+      </Tooltip>
+    </div>
+  </Row>
+  <div class="gap tall" aria-hidden="true"></div>
+  <Row>
+    <h1 class="title">
+      {words.map((word, i) => <><span class="word">{word}</span>{i < words.length - 1 && " "}</>)}
+    </h1>
+  </Row>
+  <div class="gap" aria-hidden="true"></div>
+  <Row>
+    <p class="lead">{hero.lead}</p>
+  </Row>
+  <div class="gap" aria-hidden="true"></div>
+  <Row cells>
+    <div class="actions">
+      {
+        hero.actions.map(({ label, href, tone }) => (
+          <a class:list={["action", tone]} href={href} data-trail-host>
+            <span class="fill" aria-hidden="true" />
+            <span class="trail" aria-hidden="true" data-trail />
+            <span class="label">{label}</span>
+          </a>
+        ))
+      }
+    </div>
+  </Row>
+</section>
+
+<style>
+  .hero {
+    padding: calc(var(--nav) + 96px) var(--margin) 0;
+  }
+
+  .gap {
+    height: 24px;
+    border-inline: 0.5px dashed var(--line);
+  }
+
+  .tall {
+    height: 64px;
+  }
+
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 480px;
+    height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-inline: 0.5px dashed var(--line);
+    background: var(--bg);
+    color: var(--fg);
+    cursor: default;
+    transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .more {
+    color: var(--faint);
+    text-transform: uppercase;
+    transition: color var(--fast) var(--ease);
+  }
+
+  .banner-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .banner:hover {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  .banner:hover .more {
+    color: var(--on-inverse);
+  }
+
+  .title {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 6px;
+    font-size: 72px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    clip-path: inset(1px 0 -1em);
+  }
+
+  .title::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--line);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='72'%3E%3Cpath d='M0 .25H2' stroke='black' stroke-width='.5'/%3E%3C/svg%3E");
+    mask-size: 4px 72px;
+  }
+
+  .word {
+    display: flex;
+    align-items: center;
+    height: 72px;
+    padding: 0 2px;
+    border-top: 0.5px dashed var(--line);
+    border-inline: 0.5px dashed var(--line);
+    white-space: nowrap;
+  }
+
+  .lead {
+    padding: 24px 4px;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px 48px;
+  }
+
+  .action {
+    --cut: 12px;
+    --dots: radial-gradient(circle at 1px 1px, #000 0.8px, transparent 1px) 0 0 / 4px 4px,
+      radial-gradient(circle at 3px 3px, #000 0.8px, transparent 1px) 0 0 / 4px 4px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 420px;
+    height: 72px;
+    padding: 0 24px;
+    background: var(--bg);
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .brand {
+    --tone: var(--brand);
+    color: #0a0a0a;
+  }
+
+  .inverse {
+    --tone: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  .fill,
+  .trail {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fill {
+    z-index: -2;
+    background: var(--tone);
+    mask:
+      linear-gradient(#000, #000) center / 100% calc(100% - 2 * var(--cut)) no-repeat,
+      linear-gradient(#000, #000) center / calc(100% - 2 * var(--cut)) 100% no-repeat,
+      linear-gradient(#000, #000) center / calc(100% - 24px) calc(100% - 24px) no-repeat,
+      var(--dots);
+  }
+
+  .trail {
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .label {
+    position: relative;
+  }
+
+  .label::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    visibility: hidden;
+    background: var(--bg);
+    mask: var(--dots);
+  }
+
+  .label:hover::before {
+    visibility: visible;
+  }
+
+  .action:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    .action:hover {
+      --cut: 24px;
+    }
+  }
+
+  @media (width < 1024px) {
+    .hero {
+      padding: calc(var(--nav) + 24px) 0 0;
+    }
+
+    .banner-wrap :global(.tip) {
+      width: 100%;
+    }
+
+    .banner {
+      width: 100%;
+      justify-content: center;
+      border: 0;
+    }
+
+    .more {
+      display: none;
+    }
+
+    .title {
+      justify-content: flex-start;
+      column-gap: 4px;
+      font-size: 50px;
+      line-height: 1.05;
+    }
+
+    .title::before {
+      display: none;
+    }
+
+    .word {
+      height: 48px;
+    }
+
+    .lead {
+      padding: 8px 4px;
+      font-size: 20px;
+      text-align: left;
+    }
+
+    .actions {
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .action {
+      width: 100%;
+      height: 60px;
+      font-size: 24px;
+    }
+  }
+</style>
+
+<script>
+  import "../../scripts/trail";
+</script>
